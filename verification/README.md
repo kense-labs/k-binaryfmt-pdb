@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `68b418fc4240d4af815a730873844abc2ecd0c28`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `e38087e19ae6aa46c439622773bcab1c4824b55d`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为程序数据库（PDB/MSF）符号流加载器，校验 MSF 块大小（1024/2048/4096）与流目录不越过总块数。
 - [独立判据及枚举](model.k) 生成 36 个观察值，期望为真的有 11 个，为假的有 25 个。
 - 输入边界为块大小、总块数与符号流起始块/字节数共 36 组 PDB 符号流加载验证。
-- 契约文件 SHA-256 为 `a4211a193649152822aa38e889247dc47c837511fafe9f48bc6bdba54d0d22e9`。
+- 契约文件 SHA-256 为 `b0bc89d5d9732060360c776c6f1d450548001cd088630f5a8e14fed70054080f`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if !core::valid_block_size(block_size) || num_blocks <= 0 {` 改为 `    if num_blocks <= 0 {` 后，第 1 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if !binaryfmt_pdb_core::valid_block_size(block_size) || num_blocks <= 0 {` 改为 `    if num_blocks <= 0 {` 后，第 1 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 

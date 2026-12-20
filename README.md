@@ -1,6 +1,6 @@
 # k-binaryfmt-pdb
 
-K1166 · 程序数据库读取 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1166 · 程序数据库读取 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 程序数据库（PDB/MSF）符号流加载器，校验 MSF 块大小（1024/2048/4096）与流目录不越过总块数。
 
@@ -11,7 +11,7 @@ K1166 · 程序数据库读取 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) ·
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import binaryfmt_pdb;`：
 
 ```sh
-k add kense-labs/k-binaryfmt-pdb --version "^0.1.0"
+k add kense-labs/k-binaryfmt-pdb --version "^0.1.1"
 k lock
 k audit
 ```
