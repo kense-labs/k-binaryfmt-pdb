@@ -10,5 +10,8 @@ fn main() {
     assert(binaryfmt_pdb::pdb_diagnostic(bad_bs.rc) == "invalid PDB MSF block size or header");
 
     assert(!binaryfmt_pdb::load_symbols(4096, 4, 3, 8192).ok);
+    assert(binaryfmt_pdb::pdb_diagnostic(99) == "PDB symbol stream exceeds MSF file blocks");
+    let unal = binaryfmt_pdb::load_symbols(4096, 8, 0, 10);
+    assert(!unal.ok && unal.rc == 2);
     print("E2E OK");
 }
