@@ -1,7 +1,7 @@
 namespace binaryfmt_pdb;
 
 import std;
-import .internal.core;
+import .internal.binaryfmt_pdb_core;
 
 struct PdbSymbols {
     ok:            bool = false,
@@ -17,7 +17,7 @@ fn pdb_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn load_symbols(block_size: i64, num_blocks: i64, stream_start_blk: i64, stream_bytes: i64) -> PdbSymbols {
-    if !core::valid_block_size(block_size) || num_blocks <= 0 {
+    if !binaryfmt_pdb_core::valid_block_size(block_size) || num_blocks <= 0 {
         return PdbSymbols { ok: false, rc: 1, .. };
     }
     if stream_start_blk < 0 || stream_bytes <= 0 || stream_bytes % 16 != 0 {

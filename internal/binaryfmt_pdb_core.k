@@ -1,4 +1,4 @@
-namespace core;
+namespace binaryfmt_pdb_core;
 
 import std;
 
