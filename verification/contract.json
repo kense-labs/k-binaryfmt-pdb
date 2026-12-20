@@ -1,0 +1,8 @@
+{
+  "scope": "程序数据库（PDB/MSF）符号流加载器，校验 MSF 块大小（1024/2048/4096）与流目录不越过总块数。",
+  "domain": "块大小、总块数与符号流起始块/字节数共 36 组 PDB 符号流加载验证。",
+  "mutant": [
+    "    if !core::valid_block_size(block_size) || num_blocks <= 0 {",
+    "    if num_blocks <= 0 {"
+  ]
+}
