@@ -10,13 +10,13 @@ struct PdbSymbols {
     symbol_count:  i64  = 0,
 }
 
-fn pdb_diagnostic(rc: i64) -> const u8[:] {
+inline fn pdb_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid PDB MSF block size or header"; }
     return "PDB symbol stream exceeds MSF file blocks";
 }
 
-fn load_symbols(block_size: i64, num_blocks: i64, stream_start_blk: i64, stream_bytes: i64) -> PdbSymbols {
+inline fn load_symbols(block_size: i64, num_blocks: i64, stream_start_blk: i64, stream_bytes: i64) -> PdbSymbols {
     if !binaryfmt_pdb_core::valid_block_size(block_size) || num_blocks <= 0 {
         return PdbSymbols { ok: false, rc: 1, .. };
     }
